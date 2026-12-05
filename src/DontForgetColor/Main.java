@@ -17,19 +17,14 @@ public class Main {
         JButton[] buttons = new JButton[25];
         ArrayList<Integer> farbigeButtons = new ArrayList<>();
 
-        // Buttons erstellen
         for (int i = 0; i < buttons.length; i++) {
             buttons[i] = new JButton();
-            // Es macht den Hintergrund des Buttons sichtbar
             buttons[i].setBackground(Color.LIGHT_GRAY);
-            //Farbe der Boder
             buttons[i].setOpaque(true);
-            // Es macht den Border des Buttons nicht farbig(falls man farbig möchte kann er true schreiben)
             buttons[i].setBorderPainted(false);
             panel.add(buttons[i]);
         }
 
-        // Start-Button
         JButton startButton = new JButton("Start");
         startButton.setPreferredSize(new Dimension(100, 40));
 
@@ -38,23 +33,16 @@ public class Main {
         frame.setVisible(true);
 
         startButton.addActionListener(e -> {
-            startButton.setEnabled(false);  // Start-Button deaktivieren
-
-            // Setze alle Buttons zurück
+            startButton.setEnabled(false);
             for (JButton button : buttons) {
                 button.setBackground(Color.LIGHT_GRAY);
                 button.setEnabled(true);  // Buttons aktivieren
             }
 
-            // Farbliche Buttons zufällig auswählen (5 bis 8)
             Random rand = new Random();
             int anzahl = rand.nextInt(4) + 5;
             farbigeButtons.clear();
-            //farbigeButtons ist in deinem Spiel eine ArrayList<Integer>, die die Positionen der farbigen Buttons speichert.
-            //Mit clear() entfernst du alle Einträge aus dieser Liste – z. B. nach einer Runde, damit du für die nächste Runde
-            // neue zufällige Buttons auswählen kannst
 
-            // Zufällige Indizes auswählen und Buttons einfärben
             ArrayList<Integer> indices = new ArrayList<>();
             for (int i = 0; i < buttons.length; i++) {
                 indices.add(i);
@@ -65,7 +53,6 @@ public class Main {
                 farbigeButtons.add(indices.get(i));
             }
 
-            // Nach 5 Sekunden zurücksetzen
             Timer timer = new Timer(5000, e1 -> {
                 for (JButton button : buttons) {
                     button.setBackground(Color.LIGHT_GRAY);
@@ -76,13 +63,11 @@ public class Main {
             timer.start();
         });
 
-        // Buttons Klick-Listener
         for (JButton button : buttons) {
             button.addActionListener(e -> {
                 if (farbigeButtons.contains(getButtonIndex(buttons, button))) {
-                    button.setBackground(Color.GREEN);  // Korrekt geklickt
+                    button.setBackground(Color.GREEN);
 
-                    // Überprüfen, ob alle farbigen Buttons geklickt wurden
                     if (farbigeButtons.stream().allMatch(index -> buttons[index].getBackground() == Color.GREEN)) {
                         JOptionPane.showMessageDialog(frame, "Gewonnen! Du hast alle richtigen Buttons geklickt.");
                         System.exit(0);  // Spiel beenden
@@ -95,7 +80,6 @@ public class Main {
         }
     }
 
-    // Methode, um den Index eines Buttons zu finden
     private static int getButtonIndex(JButton[] buttonArray, JButton button) {
         for (int i = 0; i < buttonArray.length; i++) {
             if (buttonArray[i] == button) {
